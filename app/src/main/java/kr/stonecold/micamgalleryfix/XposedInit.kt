@@ -1,24 +1,30 @@
 package kr.stonecold.micamgalleryfix
 
-import de.robv.android.xposed.IXposedHookLoadPackage
-import de.robv.android.xposed.XposedBridge
-import de.robv.android.xposed.callbacks.XC_LoadPackage
+import io.github.libxposed.api.XposedModule
+import io.github.libxposed.api.XposedModuleInterface.ModuleLoadedParam
+import io.github.libxposed.api.XposedModuleInterface.PackageReadyParam
+import kr.stonecold.micamgalleryfix.common.XposedUtil
 import kr.stonecold.micamgalleryfix.hooks.*
 
 @Suppress("unused")
-class XposedInit : IXposedHookLoadPackage {
-    private var tag: String = this::class.java.simpleName
+class XposedInit : XposedModule() {
+    private companion object {
+        const val TAG = "XposedInit"
+    }
 
-    override fun handleLoadPackage(lpparam: XC_LoadPackage.LoadPackageParam?) {
-        if (lpparam == null) {
-            return
-        }
+    override fun onModuleLoaded(param: ModuleLoadedParam) {
+        XposedUtil.attach(this)
 
-        XposedBridge.log("Loaded App: " + lpparam.packageName)
+        XposedUtil.xposedInfo(TAG, "Module loaded in process: ${param.processName}")
+    }
 
-        // MiuiCamera
-        if (lpparam.packageName == "com.android.camera") {
-            HookMiCamera.handleLoadPackage(lpparam)
+    override fun onPackageReady(param: PackageReadyParam) {
+        XposedUtil.attach(this)
+
+        XposedUtil.xposedInfo(TAG, "Package ready: ${param.packageName}")
+
+        if (param.packageName == "com.android.camera") {
+            HookMiCamera.handlePackageReady(param, this)
         }
     }
 }

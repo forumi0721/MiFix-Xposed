@@ -1,5 +1,4 @@
 <resources>
 	<string name="app_name">StoneCold MiCamGalleryFix</string>
     <string name="xposeddescription">An Xposed module for MiuiCamera to redirect the default gallery to Google Photos or Gallery Go</string>
-    <string name="xposedminversion">82</string>
 </resources>
