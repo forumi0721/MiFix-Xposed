@@ -37,7 +37,7 @@ object HookMiCamera {
                 methodName,
                 *parameterTypes
             ) ?: run {
-                XposedUtil.xposedInfo(TAG, "Skipping $className.$methodName: method not found")
+                XposedUtil.xposedWarning(TAG, "Skipping $className.$methodName: method not found (hook not applied)")
                 return
             }
 
