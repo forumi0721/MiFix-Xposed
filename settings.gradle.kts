@@ -22,5 +22,5 @@ dependencyResolutionManagement {
         maven("https://api.xposed.info/")
     }
 }
-rootProject.name = "MiCamGalleryFix"
+rootProject.name = "MiFix"
 include(":app")
