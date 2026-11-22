@@ -11,13 +11,18 @@ MIUI 카메라와 갤러리의 불편한 동작을 보정하는 libxposed 모듈
 
 ## 요구 사항 및 적용
 
+- Gradle 실행 JDK 27
+
 - Android 13 (API 33) 이상, LSPosed 및 호환되는 libxposed 환경
 - APK를 설치하고 LSPosed에서 MiFix 모듈을 활성화합니다.
 - `com.android.camera`와 `com.miui.gallery`를 scope에 선택한 뒤 두 앱을 다시 실행합니다.
 
 ## 빌드
 
-로컬 디버그 APK는 `./build.sh debug`로 빌드하고, lint는 `./gradlew lintDebug`로 실행합니다.
+이 모듈은 별도 화면 없이 Xposed hook만 제공하므로 Compose UI 의존성은 포함하지 않습니다.
+
+
+로컬 디버그 APK는 `./build.sh debug`로, 서명된 릴리스 APK는 `./build.sh release`로 빌드합니다. lint는 `./gradlew :app:lintDebug`로 실행합니다. `vMAJOR.MINOR.PATCH` 태그를 push하면 GitHub Actions가 서명된 릴리스를 빌드하고 APK를 게시합니다.
 
 ## 참고
 
